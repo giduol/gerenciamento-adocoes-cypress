@@ -1,0 +1,9 @@
+node_modules/
+
+# Credenciais locais (nunca commitar)
+cypress.env.json
+
+# Resultados das execuções
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/

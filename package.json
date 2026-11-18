@@ -1,0 +1,15 @@
+{
+  "name": "gerenciamento-adocoes-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes end-to-end (Cypress) do Gerenciamento de Adoções",
+  "scripts": {
+    "cy:open": "cypress open --e2e --browser electron",
+    "cy:open:prod": "cypress open --e2e --browser electron --expose ambiente=prod",
+    "test": "cypress run",
+    "test:prod": "cypress run --expose ambiente=prod"
+  },
+  "devDependencies": {
+    "cypress": "^16.3.0"
+  }
+}
