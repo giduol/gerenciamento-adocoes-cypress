@@ -16,7 +16,7 @@ Os testes que precisam de login leem o usuário e a senha de `cypress.env.json`,
 cp cypress.env.example.json cypress.env.json
 ```
 
-Sem esse arquivo, os testes que precisam de login são ignorados.
+Sem esse arquivo, os testes que precisam de login são ignorados. As credenciais precisam ser do ambiente testado: os usuários de produção e do banco local são independentes.
 
 ## Execução
 
@@ -30,6 +30,16 @@ Sem esse arquivo, os testes que precisam de login são ignorados.
 Para rodar contra o front local, suba o front antes com `npm start` no projeto `gerenciamento-adocoes-app`.
 
 Os ambientes ficam em `cypress.config.js` (constante `AMBIENTES`).
+
+## Relatório
+
+Toda execução no terminal (`npm test` ou `npm run test:prod`) gera `cypress/reports/index.html`, um arquivo único com o resultado de cada teste e os prints embutidos. O título do relatório mostra o ambiente.
+
+- **Falhas**: o Cypress tira o print automaticamente e o anexa ao teste que falhou.
+- **Evidências**: as telas importantes são registradas com `cy.screenshot()` no próprio teste.
+- Os prints mostram a janela inteira do Cypress: a URL acessada, a página e os passos do teste (`capture: 'runner'` em `cypress/support/e2e.js`).
+
+O relatório é refeito a cada execução e não vai para o Git. A senha não aparece nele: ela é digitada sem registro no log, e `cy.login()` trata a falha de login para o Cypress não mostrar a requisição. O nome de usuário e os dados das telas aparecem nos prints, então confira antes de compartilhar.
 
 ## Estrutura
 

@@ -8,6 +8,7 @@ describe('Login', () => {
     cy.get('#username').should('be.visible');
     cy.get('#password').should('be.visible');
     cy.contains('button', 'Entrar').should('be.enabled');
+    cy.screenshot();
   });
 
   it('exige usuário e senha', () => {
@@ -33,6 +34,7 @@ describe('Login', () => {
 
       cy.preencherLogin(usuario, senha);
       cy.location('pathname').should('eq', '/');
+      cy.screenshot();
     });
   });
 });
@@ -55,6 +57,7 @@ describe('Rotas protegidas', () => {
       cy.login();
       cy.visit('/relatorio-adocoes');
       cy.location('pathname').should('eq', '/relatorio-adocoes');
+      cy.screenshot();
     });
   });
 });
