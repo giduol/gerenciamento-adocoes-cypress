@@ -24,6 +24,15 @@ Cypress.Commands.add('login', () => {
             headers: { [csrf.headerName]: csrf.token },
             body: { username: usuario, password: senha },
             log: false,
+            // Sem isto, o erro do Cypress mostra o corpo da requisição, com a senha,
+            // no terminal, no print e no relatório.
+            failOnStatusCode: false,
+          }).then(({ status }) => {
+            if (status !== 200) {
+              throw new Error(
+                `Login pela API recusado (HTTP ${status}). Confira as credenciais deste ambiente.`,
+              );
+            }
           });
         });
       },
